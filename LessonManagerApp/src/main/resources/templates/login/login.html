@@ -17,7 +17,8 @@
 			<h2 th:text="#{login.title}"></h2>
 			
 			<div class="alert alert-success" role="status" th:if="${param.phoneChanged != null}" th:text="#{user.phone.edit.success}"></div>
-			<div class="alert alert-warning" role="alert" th:if="${param.reach != null}" th:text="#{user.phone.edit.reauth}"></div>
+			<div class="alert alert-success" role="status" th:if="${param.passwordChanged != null}" th:text="#{user.password.edit.success}"></div>
+			<div class="alert alert-warning" role="alert" th:if="${param.reauth != null}" th:text="#{user.edit.reauth}"></div>
 			
 			<p th:if="${session.SPRING_SECURITY_LAST_EXCEPTION} != null"
 				th:text="${session.SPRING_SECURITY_LAST_EXCEPTION.message}"

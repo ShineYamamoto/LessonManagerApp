@@ -153,7 +153,7 @@ public class UserService {
 			String newPassword) {
 		
 		// 新しいパスワードの妥当性チェック
-		if (newPassword == null || !newPassword.matches("^[\\x21-\\x7E]{4, 100}$")) {
+		if (newPassword == null || !newPassword.matches("^[\\x21-\\x7E]{4,100}$")) {
 			return PasswordUpdateResult.INVALID_NEW_PASSWORD;
 		}
 		
