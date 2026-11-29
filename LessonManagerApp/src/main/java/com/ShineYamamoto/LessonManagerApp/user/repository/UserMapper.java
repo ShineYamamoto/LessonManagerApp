@@ -47,6 +47,11 @@ public interface UserMapper {
 			@Param("newPasswordHash") String newPasswordHash,
 			@Param("expectedPasswordHash") String expectedPasswordHash);
 	
+	/** ユーザー目標レベル更新 */
+	int updateGoalLevel(
+			@Param("userId") Long userId,
+			@Param("goalLevelId") Integer goalLevelId);
+	
 	/** ユーザー更新(1件) */
 	public int updateById(
 			@Param("userId") Long userId,

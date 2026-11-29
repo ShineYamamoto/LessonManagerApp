@@ -206,6 +206,28 @@
 			AND password = #{expectedPasswordHash}
 	</update>
 	
+	<!-- ユーザー目標レベル更新 -->
+	<update id="updateGoalLevel">
+		UPDATE
+			users
+		SET
+			goal_level_id = #{goalLevelId},
+			updated_at = CURRENT_TIMESTAMP
+		WHERE
+			user_id = #{userId}
+			AND (
+				goal_level_id IS NULL
+				OR goal_level_id != #{goalLevelId}
+			)
+			<!-- 該当のgoalLevelのenableがTRUEの場合のみ更新 -->
+			AND EXISTS (
+				SELECT 1
+				FROM goal_levels
+				WHERE id = #{goalLevelId}
+					AND enabled = TRUE
+			)
+	</update>
+	
 	<!-- ユーザー1件更新 -->
 	<update id="updateById">
 		UPDATE
