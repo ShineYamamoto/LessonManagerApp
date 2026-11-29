@@ -17,7 +17,6 @@ import com.ShineYamamoto.LessonManagerApp.security.LoginUser;
 import com.ShineYamamoto.LessonManagerApp.user.domain.model.User;
 import com.ShineYamamoto.LessonManagerApp.user.domain.service.UserService;
 import com.ShineYamamoto.LessonManagerApp.user.dto.UserDetailDto;
-import com.ShineYamamoto.LessonManagerApp.user.form.UserDetailForm;
 
 import lombok.RequiredArgsConstructor;
 
@@ -50,24 +49,6 @@ public class UserDetailController {
 		
 		// ユーザー詳細画面を表示
 		return "user/detail";
-	}
-	
-	/** ユーザー更新処理 */
-	@PostMapping(value = "/detail", params = "update")
-	public String updateUser(
-			UserDetailForm form,
-			@AuthenticationPrincipal LoginUser loginUser,
-			Model model) {
-		
-		// ユーザーを更新
-		userService.updateUserById(
-				loginUser.getUserId(),
-				form.getPassword(),
-				form.getUserName()
-		);
-		
-		// ユーザー詳細画面にリダイレクト
-		return "redirect:/user/detail/";
 	}
 	
 	/** ユーザー削除処理し、ログアウトする */
