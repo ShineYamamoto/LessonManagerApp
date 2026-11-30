@@ -76,4 +76,39 @@ public class UserServiceTest {
 		// signup()を実行したとき、encode処理が1回呼び出されたことを確認
 		verify(encoder).encode(rawPassword);
 	}
+	
+	@Test
+	void 電話番号を正常に変更できる() {
+		
+		Long userId = 1L;
+		
+		String oldPhone = "+819012345678";
+		String newPhone = "+819087654321";
+		
+		User user = new User();
+		
+		user.setUserId(userId);
+		user.setE164PhoneNumber(oldPhone);
+		user.setPassword("hashedPassword");
+		
+		when(mapper.findByE164PhoneNumber(oldPhone))
+				.thenReturn(user);
+		
+		when(encoder.matches("password", "hashedPassword"))
+				.thenReturn(true);
+		
+		when(phoneNumberService.toE164("JP", "09087654321"))
+				.thenReturn(newPhone);
+		
+		when(mapper.updatePhoneNumber(userId, oldPhone, newPhone, "hashedPassword"))
+				.thenReturn(1);
+		
+		UserService.PhoneUpdateResult result = userService.updatePhoneNumber(userId, oldPhone, "JP", "09087654321", "password");
+		
+		assertEquals(
+				UserService.PhoneUpdateResult.SUCCESS,
+				result);
+		
+		verify(mapper).updatePhoneNumber(userId, oldPhone, newPhone, "hashedPassword");
+	}
 }
