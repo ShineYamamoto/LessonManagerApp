@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head>
+<meta charset="UTF-8">
+<title th:text="#{user.goal.edit.title}">目標レベルの編集</title>
+<link rel="stylesheet" th:href="@{/css/user-profile.css}">
+</head>
+<body>
+	<main layout:fragment="content" class="profile-page">
+		
+		<header class="proile-heading">
+			<h1 th:text="#{user.goal.edit.title}">目標レベルの編集</h1>
+			<p th:text="#{user.goal.edit.notice}">新しい目標レベルを選択してください</p>
+		</header>
+		
+		<section class="profile-card profile-edit-card">
+			
+			<form method="post" th:action="@{/user/edit/goal-level}" th:object="${userGoalLevelEditForm}">
+				
+				<!-- 目標レベル -->
+				<div class="profile-input-group">
+					
+					<label for="goalLevelId" th:text="#{goalLevelId}">目標レベル</label>
+					<select th:field="*{goalLevelId}"
+							required
+							th:attr="aria-invalid=${#fields.hasErrors('goalLevelId')}">
+
+						<!-- 未選択時の表示 -->
+						<option value=""
+								disabled
+								th:text="#{user.goal.edit.placeholder}">
+						</option>
+						
+						<!-- 選択可能な目標レベル -->
+						<option th:each="goalLevel : ${goalLevels}"
+								th:value="${goalLevel.id}"
+								th:text="${goalLevel.levelCode}">
+						</option>
+					</select>
+					
+					<!-- 入力エラー -->
+					<p class="profile-error"
+					   role="alert"
+					   th:if="${#fields.hasErrors('goalLevelId')}"
+					   th:errors="*{goalLevelId}">
+						入力エラー
+				   </p>
+					
+				</div>
+				
+				<!-- ボタン -->
+				<div class="profile-actions">
+					
+					<button type="submit"
+							class="profile-button profile-button-primary"
+							th:text="#{user.edit.submit}">
+						保存する
+					</button>
+					<a class="profile-button profile-button-outline"
+					   th:href="@{/user/detail}"
+					   th:text="#{user.edit.cancel}">
+						キャンセル
+				   </a>
+				</div>
+				
+			</form>
+			
+		</section>
+	</main>
+</body>
+</html>
