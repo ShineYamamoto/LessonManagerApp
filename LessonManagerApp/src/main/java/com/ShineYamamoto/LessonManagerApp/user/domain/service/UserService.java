@@ -191,6 +191,24 @@ public class UserService {
 		return PasswordUpdateResult.SUCCESS;
 	}
 	
+	/** ユーザーの目標レベルを変更する */
+	public boolean updateGoalLevel(
+			Long userId,
+			Integer goalLevelId) {
+		
+		// 引数のチェック
+		if (userId == null || goalLevelId == null) {
+			return false;
+		}
+		
+		// 目標レベルを更新
+		int count = mapper.updateGoalLevel(
+				userId,
+				goalLevelId);
+		
+		return count == 1;
+	}
+	
 	/** ユーザー更新（1件） */
 	public void updateUserById(Long userId, String password, String userName) {
 		
