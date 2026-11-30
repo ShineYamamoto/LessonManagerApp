@@ -1,6 +1,7 @@
 package com.ShineYamamoto.LessonManagerApp.user.domain.service;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -110,5 +111,35 @@ public class UserServiceTest {
 				result);
 		
 		verify(mapper).updatePhoneNumber(userId, oldPhone, newPhone, "hashedPassword");
+	}
+	
+	@Test
+	void パスワードが異なる場合は電話番号を更新しない() {
+		
+		Long userId = 1L;
+		String oldPhone ="+819012345678";
+		
+		User user = new User();
+		
+		user.setUserId(userId);
+		user.setE164PhoneNumber(oldPhone);
+		user.setPassword("hashedPassword");
+		
+		when(mapper.findByE164PhoneNumber(oldPhone))
+				.thenReturn(user);
+		
+		when(encoder.matches("wrongPassword", "hashedPassword"))
+				.thenReturn(false);
+		
+		when(phoneNumberService.toE164("JP", "09087654321"))
+				.thenReturn("+819087654321");
+		
+		UserService.PhoneUpdateResult result = userService.updatePhoneNumber(userId, oldPhone, "JP", "09087654321", "wrongPassword");
+		
+		assertEquals(
+				UserService.PhoneUpdateResult.INVALID_PASSWORD,
+				result);
+		
+		verify(mapper, never()).updatePhoneNumber(anyLong(), anyString(), anyString(), anyString());
 	}
 }
