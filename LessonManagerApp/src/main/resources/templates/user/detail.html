@@ -45,7 +45,7 @@
 					<span class="profile-label">目標レベル</span>
 					<span class="profile-value" th:text="*{goalLevelCode != null ? goalLevelCode : '未設定'}">目標レベル</span>
 				</div>
-				<button type="button" class="profile-button profile-button-disabled" disabled title="今後実装する予定です">編集する</button>
+				<a class="profile-button" th:href="@{/user/edit/goal-level}">編集する</a>
 			</div>
 			
 			<div class="profile-row">
@@ -57,8 +57,7 @@
 			</div>		
 		</section>
 		<p class="profile-footnote">
-			現在編集できる項目はユーザー名、電話番号、パスワードです。
-			その他の項目は順次対応します。
+			表示タイムゾーンは順次対応します。
 		</p>
 	</main>
 </body>
