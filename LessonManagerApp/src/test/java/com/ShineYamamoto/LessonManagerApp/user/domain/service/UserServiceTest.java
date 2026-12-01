@@ -142,4 +142,47 @@ public class UserServiceTest {
 		
 		verify(mapper, never()).updatePhoneNumber(anyLong(), anyString(), anyString(), anyString());
 	}
+	
+	@Test
+	void パスワードを正常に変更できる() {
+		
+		Long userId = 1L;
+		
+		String phoneNumber ="+819012345678";
+		String currentPassword = "OldPassword123!";
+		String newPassword = "NewPassword123456!";
+		
+		User user = new User();
+		
+		user.setUserId(userId);
+		user.setE164PhoneNumber(phoneNumber);
+		user.setPassword("oldHash");
+		
+		when(mapper.findByE164PhoneNumber(phoneNumber))
+				.thenReturn(user);
+		
+		when(encoder.matches(currentPassword, "oldHash"))
+				.thenReturn(true);
+		
+		when(encoder.matches(newPassword, "oldHash"))
+				.thenReturn(false);
+		
+		when(encoder.encode(newPassword))
+				.thenReturn("newHash");
+		
+		when(mapper.updatePassword(userId, phoneNumber, "newHash", "oldHash"))
+				.thenReturn(1);
+		
+		UserService.PasswordUpdateResult result = userService.updatePassword(
+				userId,
+				phoneNumber,
+				currentPassword,
+				newPassword);
+		
+		assertEquals(
+				UserService.PasswordUpdateResult.SUCCESS,
+				result);
+		
+		verify(mapper).updatePassword(userId, phoneNumber, "newHash", "oldHash");
+	}
 }
