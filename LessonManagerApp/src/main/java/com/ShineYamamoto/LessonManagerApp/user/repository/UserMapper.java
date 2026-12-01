@@ -52,12 +52,6 @@ public interface UserMapper {
 			@Param("userId") Long userId,
 			@Param("goalLevelId") Integer goalLevelId);
 	
-	/** ユーザー更新(1件) */
-	public int updateById(
-			@Param("userId") Long userId,
-			@Param("password") String password,
-			@Param("userName")  String userName);
-	
 	/** ユーザー削除（1件） */
 	public int deleteById(Long userId);
 	

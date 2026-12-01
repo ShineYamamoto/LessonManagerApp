@@ -209,15 +209,6 @@ public class UserService {
 		return count == 1;
 	}
 	
-	/** ユーザー更新（1件） */
-	public void updateUserById(Long userId, String password, String userName) {
-		
-		// パスワードのハッシュ化
-		String hashPassword = encoder.encode(password);
-		int count = mapper.updateById(userId, hashPassword, userName);
-		log.info("更新件数={}", count);
-	}
-	
 	/** ユーザー削除（1件） */
 	public void deleteUserById(Long userId) {
 		int count = mapper.deleteById(userId);

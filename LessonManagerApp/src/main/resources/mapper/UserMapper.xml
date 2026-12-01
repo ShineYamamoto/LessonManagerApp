@@ -228,18 +228,6 @@
 			)
 	</update>
 	
-	<!-- ユーザー1件更新 -->
-	<update id="updateById">
-		UPDATE
-			users
-		SET
-			password = #{password}
-		  , user_name = #{userName}
-		  , updated_at = CURRENT_TIMESTAMP
-		WHERE
-			user_id = #{userId}
-	</update>
-	
 	<!-- ユーザー1件削除 -->
 	<delete id="deleteById">
 		DELETE FROM
