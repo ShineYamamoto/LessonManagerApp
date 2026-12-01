@@ -301,6 +301,36 @@ public class SecurityIntegrationTest {
 				.andExpect(status().isForbidden());
 	}
 	
+	@Test
+	void 他人のIDを送っても本人のパスワードだけ変更される() throws Exception {
+		
+		String otherPasswordBefore = passwordOf(OTHER_ID);
+		
+		String newPassword = "NewPassword123456!";
+		
+		mockMvc.perform(post("/user/edit/password")
+				.with(user(loginUser("ROLE_GENERAL")))
+				.with(csrf())
+				.param("userId", String.valueOf(OTHER_ID))
+				.param("currentPassword", PASSWORD)
+				.param("newPassword", newPassword)
+				.param("confirmPassword", newPassword))
+			.andExpect(status().is3xxRedirection())
+			.andExpect(redirectedUrl("/login?passwordChanged"))
+			.andExpect(unauthenticated());
+		
+		// 本人のパスワードが変更されている
+		assertTrue(passwordEncoder.matches(newPassword, passwordOf(SELF_ID)));
+		
+		// 古いパスワードは使用できない
+		assertFalse(passwordEncoder.matches(PASSWORD, passwordOf(SELF_ID)));
+		
+		// 他人のパスワードは変更されていない
+		assertEquals(
+				otherPasswordBefore,
+				passwordOf(OTHER_ID));
+	}
+	
 	// ---------- テスト準備用の共通処理 ----------
 	
 	private void insertUser(long id, String phone, String name) {
