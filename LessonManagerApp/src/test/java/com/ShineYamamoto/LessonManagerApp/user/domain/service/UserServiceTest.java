@@ -185,4 +185,40 @@ public class UserServiceTest {
 		
 		verify(mapper).updatePassword(userId, phoneNumber, "newHash", "oldHash");
 	}
+	
+	@Test
+	void 現在のパスワードが違う場合はパスワードを更新できない() {
+		
+		Long userId = 1L;
+		String phoneNumber = "+819012345678";
+		
+		User user = new User();
+		
+		user.setUserId(userId);
+		user.setPassword("oldHash");
+		
+		when(mapper.findByE164PhoneNumber(phoneNumber))
+				.thenReturn(user);
+		
+		when(encoder.matches("wrongPassword", "oldHash"))
+				.thenReturn(false);
+		
+		UserService.PasswordUpdateResult result = userService.updatePassword(
+				userId,
+				phoneNumber,
+				"wrongPassword",
+				"newPassword123456!");
+		
+		assertEquals(
+				UserService.PasswordUpdateResult.INVALID_CURRENT_PASSWORD,
+				result);
+		
+		verify(encoder, never()).encode(anyString());
+		
+		verify(mapper, never()).updatePassword(
+				anyLong(),
+				anyString(),
+				anyString(),
+				anyString());
+	}
 }
