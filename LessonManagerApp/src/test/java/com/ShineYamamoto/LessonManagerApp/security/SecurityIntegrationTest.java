@@ -331,6 +331,33 @@ public class SecurityIntegrationTest {
 				passwordOf(OTHER_ID));
 	}
 	
+	@Test
+	void 無効化された目標レベルには変更できない() throws Exception {
+		
+		// 無効化された目標レベルを登録
+		jdbc.update("""
+				INSERT INTO goal_levels
+					(id, level_code, display_order, enabled)
+				VALUES
+					(2, 'N2', 2, FALSE)
+				""");
+		
+		Integer before = goalLevelOf(SELF_ID);
+		
+		mockMvc.perform(post("/user/edit/goal-level")
+				.with(user(loginUser("ROLE_GENERAL")))
+				.with(csrf())
+				.param("goalLevelId", "2"))
+			.andExpect(status().isOk())
+			.andExpect(view().name("user/edit/goal-level"))
+			.andExpect(model().attributeHasFieldErrors(
+					"userGoalLevelEditForm",
+					"goalLevelId"));
+		
+		// 目標レベルが変更されていない
+		assertEquals(before, goalLevelOf(SELF_ID));
+	}
+	
 	// ---------- テスト準備用の共通処理 ----------
 	
 	private void insertUser(long id, String phone, String name) {
@@ -366,6 +393,13 @@ public class SecurityIntegrationTest {
 				String.class,
 				userId
 		);
+	}
+	
+	private Integer goalLevelOf(long userId) {
+		return jdbc.queryForObject(
+				"SELECT goal_level_id FROM users WHERE user_id = ?",
+				Integer.class,
+				userId);
 	}
 	
 	private MvcResult loginWithRememberMe() throws Exception {
