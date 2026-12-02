@@ -53,8 +53,6 @@ public class SecurityIntegrationTest {
 	@Autowired
 	private PasswordEncoder passwordEncoder;
 	
-	//private java.util.function.BooleanSupplier jdkCheck = () -> true;
-	
 	@BeforeEach
 	void setUp() {
 		// 外部キーで参照している側から削除する

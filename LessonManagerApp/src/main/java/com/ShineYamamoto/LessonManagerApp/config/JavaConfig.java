@@ -43,10 +43,10 @@ public class JavaConfig {
 		// 一般ユーザー用ユーザー詳細画面
 		modelMapper.addMappings(
 				
-				// UserからUserDetailFormへ値を移す
+				// UserからUserDetailDtoへ値を移す
 				new PropertyMap<User, UserDetailDto>() {
 					
-					// UserDetailFormのgoalLevelIdには、User.goalLevelIdを入れる
+					// UserDetailDtoのgoalLevelIdには、User.goalLevelIdを入れる
 					@Override
 					protected void configure() {
 						map().setGoalLevelId(source.getGoalLevelId());
