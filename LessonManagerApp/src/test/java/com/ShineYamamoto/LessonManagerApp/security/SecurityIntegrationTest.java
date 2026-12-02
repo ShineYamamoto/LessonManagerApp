@@ -121,41 +121,39 @@ public class SecurityIntegrationTest {
 	}
 	
 	@Test
-	void 他人のIDを送っても本人だけ更新される() throws Exception {
+	void 他人のIDを送っても本人のユーザー名だけ更新される() throws Exception {
+		String selfPasswordBefore = passwordOf(SELF_ID);
 		String otherPasswordBefore = passwordOf(OTHER_ID);
 		
-		mockMvc.perform(post("/user/detail")
+		mockMvc.perform(post("/user/edit/name")
 				.with(user(loginUser("ROLE_GENERAL")))
 				.with(csrf())
-				.param("update", "")
 				.param("userId", String.valueOf(OTHER_ID))
-				.param("userName", "変更後の本人")
-				.param("password", "NewPassword123!"))
-			.andExpect(status().is3xxRedirection());
+				.param("userName", "変更後の本人"))
+			.andExpect(status().is3xxRedirection())
+			.andExpect(redirectedUrl("/user/detail"));
 		
 		// 本人の情報が更新された
 		assertEquals("変更後の本人", nameOf(SELF_ID));
-		assertTrue(passwordEncoder.matches(
-			"NewPassword123!", passwordOf(SELF_ID)));
+		assertEquals(selfPasswordBefore, passwordOf(SELF_ID));
 		
 		// 他人の情報は更新されない
 		assertEquals("他人", nameOf(OTHER_ID));
 		assertEquals(otherPasswordBefore, passwordOf(OTHER_ID));
 	}
 	
-	@Test
-	void CSRFトークン無しでは更新できない() throws Exception {
-		String passwordBefore = passwordOf(SELF_ID);
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"/user/edit/name",
+			"/user/edit/phone",
+			"/user/edit/password",
+			"/user/edit/goal-level"
+	})
+	void CSRFトークン無しでは更新できない(String url) throws Exception {
 		
-		mockMvc.perform(post("/user/detail")
-				.with(user(loginUser("ROLE_GENERAL")))
-				.param("update", "")
-				.param("userName", "不正な変更")
-				.param("password", "NewPassword123!"))
+		mockMvc.perform(post(url)
+				.with(user(loginUser("ROLE_GENERAL"))))
 			.andExpect(status().isForbidden());
-		
-		assertEquals("本人", nameOf(SELF_ID));
-		assertEquals(passwordBefore, passwordOf(SELF_ID));
 	}
 	
 	@Test
