@@ -13,7 +13,6 @@ public class AdminUserDetailForm {
 	
 	private Long userId;
 	private String e164PhoneNumber;
-	private String password;
 	private String userName;
 	private Integer goalLevelId;
 	private String displayTimeZone;
