@@ -10,7 +10,7 @@
 			<h1 class="h2">ユーザー詳細</h1>
 		</div>
 		
-		<form id="admin-user-detail-form" method="post" th:action="@{/user/detail}" class="form-signup" th:object="${userDetailForm}">
+		<section id="admin-user-detail-form"  class="form-signup" th:object="${userDetailForm}">
 			<!-- ユーザー詳細画面 -->
 			<table class="table table-bordered table-hover">
 				<tbody>
@@ -24,15 +24,11 @@
 					</tr>
 					<tr>
 						<th>ユーザー名</th>
-						<td>
-							<input type="text" class="form-control" th:field="*{userName}">
-						</td>
+						<td th:text="*{userName}"></td>
 					</tr>
 					<tr>
 						<th>目標レベル</th>
-						<td>
-							<input type="text" class="form-control" th:field="*{goalLevelId}">
-						</td>
+						<td th:text="*{goalLevelId}"></td>
 					</tr>
 					<tr>
 						<th>アカウント作成日</th>
@@ -44,7 +40,7 @@
 					</tr>
 				</tbody>
 			</table>
-		</form>
+		</section>
 		
 		<section class="mt-4">
 			<div class="header border-bottom mb-3">
