@@ -1,0 +1,30 @@
+
+.home-page { max-width: 960px; margin: 0 auto; padding: 12px 0; }
+.home-title { margin: 0 0 24px; color: var(--app-text); font-size: 24px; font-weight: 600; }
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+/* リンクカード */
+.home-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 180px;
+    padding: 24px;
+
+    background: #fff;
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+
+    color: var(--app-text);
+    text-decoration: none;
+    text-align: center;
+
+    transition:
+        background 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+/* アイコン */
+.home-card svg { width: 36px; height: 36px; color: var(--app-blue); flex-shrink: 0; }
