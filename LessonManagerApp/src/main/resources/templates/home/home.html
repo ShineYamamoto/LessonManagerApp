@@ -60,6 +60,52 @@
 			</a>
 			
 		</div>
+		
+		<!-- 管理者アカウント -->
+		<div class="home-grid" sec:authorize="hasRole('ADMIN')">
+			
+			<!-- ユーザー一覧 -->
+			<a class="home-card" th:href="@{/admin/user/list}">
+				
+				<svg viewBox="0 0 24 24"
+					 fill="none"
+					 stroke="currentColor"
+					 stroke-width="1.6"
+					 stroke-linecap="round"
+					 stroke-linejoin="round"
+					 aria-hidden="true">
+					
+					<circle cx="9" cy="8" r="3"/>
+					<path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+					<path d="M17 5a3 3 0 0 1 0 6"/>
+					<path d="M17 14a5 5 0 0 1 4 5v1"/>
+				 </svg>
+				 
+				 <span th:text="#{home.admin.users}">
+					ユーザー一覧
+				 </span>
+			</a>
+			
+			<!-- 受付時間タイムライン -->
+			<a class="home-card" th:href="@{/admin/lesson-openings/timeline}">
+				
+				<svg viewBox="0 0 24 24"
+					 fill="none"
+					 stroke="currentColor"
+					 stroke-width="1.6"
+					 stroke-linecap="round"
+					 stroke-linejoin="round"
+					 aria-hidden="true">
+					
+					<path d="M3 6h18M3 12h18M3 18h18"/>
+					<path d="M7 4v16M13 4v16M19 4v16"/>
+				 </svg>
+				 
+				 <span th:text="#{home.admin.timeline}">
+					受付時間タイムライン
+				 </span>
+			</a>
+		</div>
 	</div>
 </body>
 </html>
