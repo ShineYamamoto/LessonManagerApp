@@ -4,6 +4,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.modelmapper.ModelMapper;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -57,8 +58,15 @@ public class UserDetailController {
 			@AuthenticationPrincipal LoginUser loginUser,
 			HttpServletRequest request) throws ServletException {
 		
-		// ユーザーを削除
-		userService.deleteUserById(loginUser.getUserId());
+		try {
+			// ユーザーを削除
+			userService.deleteUserById(loginUser.getUserId());
+		} catch (DataIntegrityViolationException e) {
+			
+			// 関連データ制約によって削除できなかった場合
+			return "redirect:/user/detail?deleteError";
+		}
+
 		
 		// セッション・認証情報・remember-meを終了
 		request.logout();
