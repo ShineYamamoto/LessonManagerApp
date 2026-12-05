@@ -111,4 +111,17 @@
 		  AND status = 'CONFIRMED'
 		  AND version = #{expectedVersion}
 	</update>
+	
+	<!-- 本人の予約件数を取得 -->
+	<select id="countByUserId" resultType="int">
+		SELECT COUNT(*)
+		FROM reservations
+		WHERE user_id = #{userId}
+	</select>
+	
+	<!-- 本人の予約情報をすべて削除する -->
+	<delete id="deleteByUserId">
+		DELETE FROM reservations
+		WHERE user_id = #{userId}
+	</delete>
 </mapper>
