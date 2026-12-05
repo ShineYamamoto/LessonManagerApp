@@ -13,6 +13,9 @@
 		</header>
 		
 		<p class="profile-notice" role="status" th:if="${successMessage}" th:text="${successMessage}">変更を保存しました。</p>
+		<div class="profile-alert profile-alert-waning" role="alert" th:if="${param.deleteError != null}" th:text="#{user.delete.error}">
+			このアカウントの予約情報が存在するのでアカウントを削除できません。
+		</div>
 		
 		<section class="profile-card" aria-label="登録情報" th:object="${userDetailDto}">
 			<!-- ユーザー詳細画面 -->
@@ -59,6 +62,85 @@
 		<p class="profile-footnote">
 			表示タイムゾーンは順次対応します。
 		</p>
+		
+		<!-- アカウント削除 -->
+		<section class="profile-delete-card" aria-labelledby="account-delete-title">
+			<div class="profile-delete-row">
+				
+				<div class="profile-field">
+					<h2 id="acount-delete-title" class="profile-delete-title" th:text="#{user.delete.title}">アカウントの削除</h2>
+					<p class="profile-delete-description" th:text="#{user.delete.notice}">削除したアカウントは復元できません。</p>
+				</div>
+				
+				<button type="button"
+						class="profile-button profile-button-danger"
+						data-bs-toggle="modal"
+						data-bs-target="#accountDeleteModal"
+						th:text="#{user.delete.button}">
+					削除する	
+				</button>
+				
+			</div>
+		</section>
+		
+		<!-- アカウント削除確認ダイアログ -->
+		<div class="modal fade"
+			 id="accountDeleteModal"
+			 tabindex="-1"
+			 aria-labelledby="accountDeleteModalLabel"
+			 aria-hidden="true">
+		
+			 <div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content profile-delete-modal">
+					
+					<!-- ヘッダー -->
+					<div class="modal-header">
+						<h2 class="modal-title fs-5" id="accountDeleteModalLabel" th:text="#{user.delete.title}">
+							アカウント削除
+						</h2>
+						
+						<button type="button"
+								class="btn-close"
+								data-bs-dismiss="modal"
+								th:aria-label="#{user.edit.cancel}">
+						</button>
+					</div>
+					
+					<!-- 確認メッセージ -->
+					<div class="modal-body">
+						<p th:text="#{user.delete.confirm}">本当にアカウントを削除しますか?</p>
+						<p class="profile-delete-warning" th:text="#{user.delete.notice}">削除したアカウントは復元できません。</p>
+					</div>
+					
+					<!-- 操作ボタン -->
+					<div class="modal-footer">
+						
+						<button type="button"
+								class="profile-button"
+								data-bs-dismiss="modal"
+								th:text="#{user.edit.cancel}">
+							キャンセル
+						</button>
+						
+						<form method="post" th:action="@{/user/detail}">
+							
+							<button type="submit"
+									name="delete"
+									value="true"
+									class="profile-button profile-button-danger"
+									th:text="#{user.delete.button}">
+								削除する	
+							</button>
+							
+						</form>
+						
+					</div>
+					
+				</div>
+			 </div>
+		
+		</div>
+		
 	</main>
 </body>
 </html>
