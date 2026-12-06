@@ -8,9 +8,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ShineYamamoto.LessonManagerApp.common.service.PhoneNumberService;
+import com.ShineYamamoto.LessonManagerApp.reservation.repository.ReservationLockMapper;
+import com.ShineYamamoto.LessonManagerApp.reservation.repository.ReservationMapper;
 import com.ShineYamamoto.LessonManagerApp.user.domain.model.User;
 import com.ShineYamamoto.LessonManagerApp.user.repository.UserMapper;
 
@@ -26,6 +29,8 @@ public class UserService {
 	private final UserMapper mapper;
 	private final PhoneNumberService phoneNumberService;
 	private final PasswordEncoder encoder;
+	private final ReservationMapper reservationMapper;
+	private final ReservationLockMapper reservationLockMapper;
 	
 	public void signup(
 			User user,
@@ -209,10 +214,50 @@ public class UserService {
 		return count == 1;
 	}
 	
-	/** ユーザー削除（1件） */
-	public void deleteUserById(Long userId) {
-		int count = mapper.deleteById(userId);
-		log.info("削除件数={}", count);
+	/** ユーザー削除（1件） 
+	 * deleteReservations: 予約があっても削除する場合はtrue */
+	@Transactional(isolation = Isolation.READ_COMMITTED)
+	public AccountDeleteResult deleteUserById(
+			Long userId,
+			boolean deleteReservations) {
+		
+		// 予約処理用のロックを取得
+		Integer lockId = reservationLockMapper.lock();
+		
+		if (lockId == null) {
+			throw new IllegalStateException("予約ロック用のデータが存在しません。");
+		}
+		
+		// 現在の予約件数を取得
+		int reservationCount = reservationMapper.countByUserId(userId);
+		
+		// 予約情報があり、一括削除の確認がされていない場合
+		if (reservationCount > 0 && !deleteReservations) {
+			return AccountDeleteResult.CONFIRM_REQUEST;
+		}
+		
+		// 予約情報を削除
+		int deletedReservations = reservationMapper.deleteByUserId(userId);
+		
+		// ユーザー情報を削除
+		int deletedUsers = mapper.deleteById(userId);
+		
+		// 既にアカウントが削除されている場合
+		if (deletedUsers == 0 && deletedReservations == 0) {
+			return AccountDeleteResult.NOT_FOUND;
+		}
+		
+		// 削除件数を取得
+		if (deletedUsers != 1 ) {
+			throw new IllegalStateException("ユーザーを削除できませんでした。");
+		}
+		
+		log.info(
+				"削除件数={}, 予約削除件数={}",
+				deletedUsers,
+				deletedReservations);
+		
+		return AccountDeleteResult.SUCCESS;
 	}
 	
 	/**　電話番号更新結果を定義 */
@@ -241,5 +286,15 @@ public class UserService {
 		SAME_PASSWORD,
 		
 		STALE_LOGIN
+	}
+	
+	/** アカウント削除結果 */
+	public enum AccountDeleteResult {
+		
+		SUCCESS,
+		
+		CONFIRM_REQUEST,
+		
+		NOT_FOUND
 	}
 }
