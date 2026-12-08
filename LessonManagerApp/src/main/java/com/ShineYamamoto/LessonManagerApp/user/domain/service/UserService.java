@@ -233,7 +233,7 @@ public class UserService {
 		
 		// 予約情報があり、一括削除の確認がされていない場合
 		if (reservationCount > 0 && !deleteReservations) {
-			return AccountDeleteResult.CONFIRM_REQUEST;
+			return AccountDeleteResult.CONFIRM_REQUIRED;
 		}
 		
 		// 予約情報を削除
@@ -293,7 +293,7 @@ public class UserService {
 		
 		SUCCESS,
 		
-		CONFIRM_REQUEST,
+		CONFIRM_REQUIRED,
 		
 		NOT_FOUND
 	}

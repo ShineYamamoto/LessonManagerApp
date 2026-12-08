@@ -79,7 +79,7 @@ public class UserDetailController {
 		}
 
 		// 予約情報の削除について確認が必要な場合
-		if (result == AccountDeleteResult.CONFIRM_REQUEST) {
+		if (result == AccountDeleteResult.CONFIRM_REQUIRED) {
 			
 			return "redirect:/user/detail?confirmDelete";
 		}
