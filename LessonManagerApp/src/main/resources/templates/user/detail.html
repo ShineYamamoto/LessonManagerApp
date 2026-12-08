@@ -68,7 +68,7 @@
 			<div class="profile-delete-row">
 				
 				<div class="profile-field">
-					<h2 id="acount-delete-title" class="profile-delete-title" th:text="#{user.delete.title}">アカウントの削除</h2>
+					<h2 id="account-delete-title" class="profile-delete-title" th:text="#{user.delete.title}">アカウントの削除</h2>
 					<p class="profile-delete-description" th:text="#{user.delete.notice}">削除したアカウントは復元できません。</p>
 				</div>
 				
@@ -108,8 +108,26 @@
 					
 					<!-- 確認メッセージ -->
 					<div class="modal-body">
-						<p th:text="#{user.delete.confirm}">本当にアカウントを削除しますか?</p>
-						<p class="profile-delete-warning" th:text="#{user.delete.notice}">削除したアカウントは復元できません。</p>
+						
+						<!-- 予約情報が存在しない場合 -->
+						<th:block th:unless="${hasReservations}">
+							<p th:text="#{user.delete.confirm}">本当にアカウントを削除しますか?</p>
+							<p th:text="#{user.delete.notice}">削除したアカウントは復元できません。</p>
+						</th:block>
+						
+						<!-- 予約情報が存在する場合 -->
+						<th:block th:if="${hasReservations}">
+							<p th:text="#{user.delete.reservation.exists}">このアカウントには予約情報が存在します。</p>
+							<p th:text="#{user.delete.reservation.confirm}">
+								予約状況を確認しますか？
+								それともそのまま削除しますか?
+							</p>
+							<p class="profile-delete-warning" th:text="#{user.delete.reservation.notice}">
+								アカウントとすべての予約情報が削除されます
+							</p>
+							
+						</th:block>
+						
 					</div>
 					
 					<!-- 操作ボタン -->
@@ -122,7 +140,20 @@
 							キャンセル
 						</button>
 						
+						<!-- 予約状況の確認 -->
+						<a th:if="${hasReservations}"
+						   class="profile-button"
+						   th:href="@{/user/reservation/list}"
+						   th:text="#{user.delete.reservation.check}">
+							予約状況を確認する
+					   </a>
+						
+					   <!-- アカウント削除 -->
 						<form method="post" th:action="@{/user/detail}">
+							
+							<input type="hidden"
+								   name="deleteReservations"
+								   th:value="${hasReservations}">
 							
 							<button type="submit"
 									name="delete"
@@ -140,6 +171,22 @@
 			 </div>
 		
 		</div>
+		
+		<!-- 予約情報の削除確認が必要な場合 -->
+		<script th:if="${param.confirmDelete != null}">
+			
+			document.addEventListener('DOMContentLoaded', () => {
+				
+				const modalElement = document.getElementById('accountDeleteModal');
+				
+				if (!modalElement) return;
+				
+				const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+				
+				modal.show();
+			});
+			
+		</script>
 		
 	</main>
 </body>
