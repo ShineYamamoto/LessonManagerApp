@@ -11,7 +11,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.ShineYamamoto.LessonManagerApp.common.service.PhoneNumberService;
+import com.ShineYamamoto.LessonManagerApp.reservation.repository.ReservationLockMapper;
+import com.ShineYamamoto.LessonManagerApp.reservation.repository.ReservationMapper;
 import com.ShineYamamoto.LessonManagerApp.user.domain.model.User;
+import com.ShineYamamoto.LessonManagerApp.user.domain.service.UserService.AccountDeleteResult;
 import com.ShineYamamoto.LessonManagerApp.user.repository.UserMapper;
 
 @ExtendWith(MockitoExtension.class)
@@ -21,6 +24,8 @@ public class UserServiceTest {
 	private PhoneNumberService phoneNumberService;
 	private UserService userService;
 	private PasswordEncoder encoder;
+	private ReservationMapper reservationMapper;
+	private ReservationLockMapper reservationLockMapper;
 	
 	// テスト対象の生成は@BeforeEachにまとめる
 	@BeforeEach
@@ -29,7 +34,15 @@ public class UserServiceTest {
 		phoneNumberService = mock(PhoneNumberService.class);
 		encoder = mock(PasswordEncoder.class);
 		
-		userService = new UserService(mapper, phoneNumberService, encoder);
+		reservationMapper = mock(ReservationMapper.class);
+		reservationLockMapper = mock(ReservationLockMapper.class);
+		
+		userService = new UserService(
+				mapper,
+				phoneNumberService,
+				encoder,
+				reservationMapper,
+				reservationLockMapper);
 	}
 	
 	
@@ -220,5 +233,51 @@ public class UserServiceTest {
 				anyString(),
 				anyString(),
 				anyString());
+	}
+	
+	@Test
+	void 予約情報が存在し削除許可未確認の場合は削除しない() {
+		
+		Long userId = 1L;
+		
+		when(reservationLockMapper.lock())
+				.thenReturn(1);
+		
+		when(reservationMapper.countByUserId(userId))
+				.thenReturn(2);
+		
+		AccountDeleteResult result = userService.deleteUserById(userId, false);
+		
+		assertEquals(
+				AccountDeleteResult.CONFIRM_REQUIRED,
+				result);
+		
+		verify(reservationMapper, never()).deleteByUserId(anyLong());
+		
+		verify(mapper, never()).deleteById(anyLong());
+	}
+	
+	@Test
+	void 予約情報を削除してからユーザーを削除する() {
+		
+		Long userId = 1L;
+		
+		when(reservationLockMapper.lock())
+				.thenReturn(1);
+		
+		when(reservationMapper.countByUserId(userId))
+				.thenReturn(2);
+		
+		when(reservationMapper.deleteByUserId(userId))
+				.thenReturn(2);
+		
+		when(mapper.deleteById(userId))
+				.thenReturn(1);
+		
+		AccountDeleteResult result = userService.deleteUserById(userId, true);
+		
+		assertEquals(
+				AccountDeleteResult.SUCCESS,
+				result);
 	}
 }
