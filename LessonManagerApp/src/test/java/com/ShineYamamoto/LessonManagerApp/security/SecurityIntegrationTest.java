@@ -66,6 +66,12 @@ public class SecurityIntegrationTest {
 				VALUES (1, 'N1', 1, TRUE)
 				""");
 		
+		jdbc.update("""
+				MERGE INTO reservation_lock (lock_id)
+				KEY (lock_id)
+				VALUES (1)
+				""");
+		
 		insertUser(SELF_ID, SELF_PHONE, "本人");
 		insertUser(OTHER_ID, "+8190987654321", "他人");
 	}
@@ -352,6 +358,60 @@ public class SecurityIntegrationTest {
 		
 		// 目標レベルが変更されていない
 		assertEquals(before, goalLevelOf(SELF_ID));
+	}
+	
+	@Test
+	void アカウント削除時に本人の予約情報のみ削除される() throws Exception {
+		
+		// 本人の予約を登録
+		jdbc.update("""
+				INSERT INTO reservations
+					(user_id, starts_at, ends_at)
+				VALUES
+					(?, '2030-01-15 10:00:00', '2030-01-15 11:00:00')
+				""", SELF_ID);
+		
+		// 他人の予約を登録
+		jdbc.update("""
+				INSERT INTO reservations
+					(user_id, starts_at, ends_at)
+				VALUES
+					(?, '2030-01-15 11:00:00', '2030-01-15 12:00:00')
+				""", OTHER_ID);
+		
+		// アカウント削除
+		mockMvc.perform(post("/user/detail")
+				.with(user(loginUser("ROLE_GENERAL")))
+				.with(csrf())
+				.param("delete", "true")
+				.param("deleteReservations", "true")
+				.param("userId", String.valueOf(OTHER_ID)))
+			.andExpect(status().is3xxRedirection())
+			.andExpect(redirectedUrl("/user/signup"));
+		
+		// 本人のアカウントが削除されている
+		assertEquals(0, jdbc.queryForObject(
+				"SELECT COUNT(*) FROM users WHERE user_id = ?",
+				Integer.class,
+				SELF_ID));
+		
+		// 本人の予約が削除されている
+		assertEquals(0, jdbc.queryForObject(
+				"SELECT COUNT(*) FROM reservations WHERE user_id = ?",
+				Integer.class,
+				SELF_ID));
+		
+		// 他人のアカウントが残っている
+		assertEquals(1, jdbc.queryForObject(
+				"SELECT COUNT(*) FROM users WHERE user_id = ?",
+				Integer.class,
+				OTHER_ID));
+		
+		// 他人の予約が残っている
+		assertEquals(1, jdbc.queryForObject(
+				"SELECT COUNT(*) FROM reservations WHERE user_id = ?",
+				Integer.class,
+				OTHER_ID));
 	}
 	
 	// ---------- テスト準備用の共通処理 ----------
