@@ -314,6 +314,43 @@ public class ReservationCheckService {
 		
 	}
 	
+	/**
+	 * 予約をキャンセル可能かチェックする
+	 * 例外が発生しなければ、すべてのキャンセル条件を満たしている
+	 */
+	public void checkCancel(
+			Long userId,
+			Long reservationId,
+			Long expectedVersion) {
+		
+		// 現在日時を日本時間で取得する
+		LocalDateTime now = LocalDateTime.now(BOOKING_ZONE);
+		
+		// 本人の、開始前の確定予約を取得する
+		Reservation original = reservationDataService.getUpcomingReservation(
+				userId,
+				reservationId,
+				now)
+				.orElseThrow(() ->
+						new ResponseStatusException(HttpStatus.NOT_FOUND, "対象の予約が見つかりません。"));
+		
+		// 編集画面を開いた後、他の操作で更新されていないか
+		if (expectedVersion == null
+				|| expectedVersion < 0
+				|| !expectedVersion.equals(original.getVersion())) {
+			
+			throw new ReservationCheckException(
+					"reservation.change.error.conflict");
+		}
+		
+		// 元の予約のキャンセル期限を確認する
+		if (original.getStartsAt().isBefore(now.plusHours(CANCEL_DEADLINE_HOURS))) {
+			
+			throw new ReservationCheckException(
+					"reservation.cancel.error.deadline");
+		}
+	}
+	
 	/** 開始日時そのものを検証する */
 	private String checkStartReason(
 			LocalDateTime startsAt,
