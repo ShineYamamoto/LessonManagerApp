@@ -35,6 +35,7 @@ import com.ShineYamamoto.LessonManagerApp.reservation.domain.model.ReservationCh
 import com.ShineYamamoto.LessonManagerApp.reservation.domain.service.ReservationDataService;
 import com.ShineYamamoto.LessonManagerApp.reservation.domain.service.ReservationService;
 import com.ShineYamamoto.LessonManagerApp.reservation.domain.service.ReservationSettingsService;
+import com.ShineYamamoto.LessonManagerApp.reservation.form.ReservationCancelForm;
 import com.ShineYamamoto.LessonManagerApp.reservation.form.ReservationChangeForm;
 import com.ShineYamamoto.LessonManagerApp.reservation.view.ReservationView;
 import com.ShineYamamoto.LessonManagerApp.security.LoginUser;
@@ -244,6 +245,75 @@ public class ReservationManagementController {
 	}
 	
 	/**
+	 * 本人の予約をキャンセルする
+	 * @param reservationId
+	 * @param form
+	 * @param bindingResult
+	 * @param redirectAttributes
+	 * @param loginUser
+	 * @param locale
+	 * @return
+	 */
+	@PostMapping("/{reservationId}/cancel")
+	public String postReservationCancel(
+			@PathVariable("reservationId") Long reservationId,
+			@Valid @ModelAttribute("cancelForm") ReservationCancelForm form,
+			BindingResult bindingResult,
+			RedirectAttributes redirectAttributes,
+			@AuthenticationPrincipal LoginUser loginUser,
+			Locale locale) {
+		
+		// 更新番号の未入力・形式不正を確認する
+		if (bindingResult.hasErrors()) {
+			
+			redirectAttributes.addFlashAttribute(
+					"reservationError",
+					messageSource.getMessage(
+							"reservation.cancel.error.conflict",
+							null,
+							locale));
+			
+			return "redirect:/user/reservation/list";
+		}
+		
+		try {
+			reservationService.cancel(loginUser.getUserId(), reservationId, form.getExpectedVersion());
+			
+			// キャンセル成功時のメッセージ
+			redirectAttributes.addFlashAttribute(
+					"reservationNotice",
+					messageSource.getMessage(
+							"reservation.cancel.completed",
+							null,
+							locale));
+			
+			return "redirect:/user/reservation/list";
+			
+		} catch (ReservationCheckException e) {
+			
+			// キャンセル条件を満たしていない場合
+			String errorMessage = messageSource.getMessage(
+					e.getMessageKey(),
+					null,
+					locale);
+			
+			redirectAttributes.addFlashAttribute("reservationError", errorMessage);
+			
+		} catch (PessimisticLockingFailureException e) {
+			
+			// ロック取得失敗などが PessimisticLockingFailureException として通知された場合は、一覧へ戻して再操作を案内する
+			redirectAttributes.addFlashAttribute(
+					"reservationError",
+					messageSource.getMessage(
+							"reservation.cancel.error.busy",
+							null,
+							locale));
+		}
+		
+		return "redirect:/user/reservation/list";
+	}
+	
+	/**
 	 * 変更完了画面を表示する
 	 */
 	@GetMapping("/{reservationId}/change-complete/{version}")
@@ -295,6 +365,7 @@ public class ReservationManagementController {
 				reservation.getStartsAt(),
 				reservation.getEndsAt(),
 				editable,
-				cancellable);
+				cancellable,
+				reservation.getVersion());
 	}
 }
