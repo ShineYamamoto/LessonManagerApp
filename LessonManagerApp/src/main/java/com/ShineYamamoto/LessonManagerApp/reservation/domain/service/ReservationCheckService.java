@@ -340,7 +340,7 @@ public class ReservationCheckService {
 				|| !expectedVersion.equals(original.getVersion())) {
 			
 			throw new ReservationCheckException(
-					"reservation.change.error.conflict");
+					"reservation.cancel.error.conflict");
 		}
 		
 		// 元の予約のキャンセル期限を確認する
