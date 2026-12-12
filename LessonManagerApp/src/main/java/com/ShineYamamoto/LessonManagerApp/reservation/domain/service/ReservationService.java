@@ -115,4 +115,34 @@ public class ReservationService {
 		// Springがこのメソッドの正常終了後にコミットする
 		return result;
 	}
+	
+	/**
+	 * 本人の予約をキャンセルにする
+	 * 新規予約と同じDBロックで、チェックと更新を保護する
+	 */
+	@Transactional(isolation = Isolation.READ_COMMITTED)
+	public void cancel(
+			Long userId,
+			Long reservationId,
+			Long expectedVersion) {
+		
+		// 新規予約と同じロックを取得する
+		Integer lockId = reservationLockMapper.lock();
+		
+		if (lockId == null) {
+			throw new IllegalStateException(
+					"予約ロック用のデータが存在しません。");
+		}
+		
+		// キャンセル条件を確認する
+		reservationCheckService.checkCancel(userId, reservationId, expectedVersion);
+		
+		// 予約ステータスを更新する
+		int deletedCount = reservationMapper.cancel(reservationId, userId, expectedVersion);
+		
+		if (deletedCount != 1) {
+			throw new ReservationCheckException(
+					"reservation.cancel.error.conflict");
+		}
+	}
 }
