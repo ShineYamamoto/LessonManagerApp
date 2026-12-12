@@ -20,4 +20,6 @@ public class ReservationView {
 	
 	// キャンセル可能か
 	private boolean cancellable;
+	
+	private Long version;
 }
