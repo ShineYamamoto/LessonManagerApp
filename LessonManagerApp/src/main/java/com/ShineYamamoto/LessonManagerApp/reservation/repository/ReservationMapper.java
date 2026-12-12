@@ -46,4 +46,9 @@ public interface ReservationMapper {
 	/** 本人の予約情報をすべて削除する */
 	int deleteByUserId(
 			@Param("userId") Long userId);
+	
+	int cancel(
+			@Param("reservationId") Long reservationId,
+			@Param("userId") Long userId,
+			@Param("expectedVersion") Long expectedVersion);
 }

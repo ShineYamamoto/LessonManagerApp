@@ -124,4 +124,17 @@
 		DELETE FROM reservations
 		WHERE user_id = #{userId}
 	</delete>
+	
+	<!-- 予約をキャンセル -->
+	<update id="cancel">
+		UPDATE reservations
+		SET status = 'CANCELLED'
+		  , updated_at = CURRENT_TIMESTAMP
+		  , updated_by = #{userId}
+		  , version = version + 1
+		WHERE reservation_id = #{reservationId}
+		  AND user_id = #{userId}
+		  AND status = 'CONFIRMED'
+		  AND version = #{expectedVersion}
+	</update>
 </mapper>
