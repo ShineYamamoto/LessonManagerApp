@@ -89,10 +89,24 @@
 						日時変更の受付は終了しました
 					</span>
 					
-					<!-- キャンセル処理はベット実装する -->
-					<button type="button" class="management-cancel" disabled>
-						予約を取り消す（準備中）
-					</button>
+					<form method="post"
+						  th:action="@{/user/reservation/{id}/cancel(id=${reservation.id})}"
+						  th:attr="data-confirm=#{reservation.cancel.confirm}"
+						  onsubmit="return confirm(this.dataset.confirm);">
+						
+						<input type="hidden"
+							   name="expectedVersion"
+							   th:value="${reservation.version}">
+						</input>
+						
+						<button type="submit"
+								class="management-cancel"
+								th:disabled="${!reservation.cancellable}"
+								th:text="#{reservation.cancel.button}">
+							予約を取り消す
+						</button>
+					 
+					 </form>
 					
 					<span class="deadline-note" th:unless="${reservation.cancellable}">
 						キャンセルの受付は終了しました
