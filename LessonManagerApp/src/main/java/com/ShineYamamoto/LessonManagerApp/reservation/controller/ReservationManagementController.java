@@ -287,8 +287,6 @@ public class ReservationManagementController {
 							null,
 							locale));
 			
-			return "redirect:/user/reservation/list";
-			
 		} catch (ReservationCheckException e) {
 			
 			// キャンセル条件を満たしていない場合
