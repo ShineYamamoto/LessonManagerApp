@@ -34,13 +34,15 @@ public class AdminUserController {
 	private final UserService userService;
 	
 	private final ModelMapper modelMapper;
+	
+	private static final int PAGE_SIZE = 50;
 
 	/** ユーザー一覧画面を表示 */
 	@GetMapping("/list")
 	public String getUserList(
 				Model model, 
 				@ModelAttribute AdminUserListForm form,
-				@PageableDefault(page = 0, size = 3) Pageable pageable) {
+				@PageableDefault(page = 0, size = PAGE_SIZE) Pageable pageable) {
 		
 		// formをUserクラスに変換
 		User user = modelMapper.map(form, User.class);
@@ -51,6 +53,7 @@ public class AdminUserController {
 		// Modelに登録
 		model.addAttribute("userList", userPage.getContent());
 		model.addAttribute("page", userPage);
+		
 		// ユーザー一覧画面を表示
 		return "admin/user/list";
 	}
