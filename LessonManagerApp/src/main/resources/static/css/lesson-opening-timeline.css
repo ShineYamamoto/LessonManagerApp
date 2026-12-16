@@ -77,12 +77,6 @@
 .lot-opening.lot-save-error { outline: 3px solid #b42318; outline-offset: 2px; }
 #lot-pending-list li.lot-save-error { padding: 8px; border-left: 4px solid #b42318; background: #fff4f2; }
 .lot-panel-footer span { color: var(--lot-muted); font-size: 11px; }
-.lot-details { margin-top: 18px; padding: 14px 17px; border: 1px solid var(--lot-line); border-radius: 9px; background: var(--lot-surface); font-size: 13px; }
-.lot-details summary { font-weight: 600; }
-.lot-detail-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; padding-top: 16px; }
-.lot-detail-day h3 { font-size: 13px; margin: 0 0 8px; }
-.lot-detail-day ul { margin: 0; padding-left: 19px; font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; }
-.lot-legacy-link { display: inline-block; margin-top: 15px; color: #526c8e; font-size: 12px; }
 @media (max-width: 980px) {
     .lot-heading { flex-direction: column; gap: 14px; }
     .lot-save-area { justify-content: flex-start; flex-shrink: 1; }
@@ -164,6 +158,5 @@
 .lot-opening[data-resizable="true"] { user-select: none; }
 .lot-opening:focus-visible { outline: 2px solid #274f84; outline-offset: 2px; }
 .lot-pending-delete { color: #9a352b; }
-.lot-detail-openings .lot-delete-opening { margin-left: 8px; }
 .lot-save-preview-list { max-height: 35vh; overflow-y: auto; margin: 14px 0; padding-left: 22px; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
 .lot-save-preview-list li + li { margin-top: 8px; }

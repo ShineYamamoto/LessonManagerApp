@@ -293,31 +293,6 @@ function initializeEditor(root) {
 			empty.hidden = dayOpenings.length > 0 || Number(track.dataset.reservationCount) > 0;
 		}
 		
-		// 日時一覧もdraftから更新し、画面のバート食い違わないようにする
-		for (const section of root.querySelectorAll('.lot-detail-day[data-date]')) {
-			const dayOpenings = draftOpenings.filter(item => overlapsDate(item, section.dataset.date));
-			const list = section.querySelector('.lot-detail-openings');
-			list.replaceChildren(...dayOpenings.map(item => {
-				const li = document.createElement('li');
-				const text = document.createElement('span');
-				text.textContent = description(item);
-				li.append(text);
-				
-				if (state.canResize(item.clientId)) {
-					const button = document.createElement('button');
-					button.type = 'button';
-					button.className = 'lot-button lot-delete-opening';
-					button.dataset.clientId = item.clientId;
-					button.textContent = '削除';
-					button.setAttribute('aria-label', `${description(item)}の削除確認を開く`);
-					
-					li.append(button);
-				}
-				return li;
-			}));
-			section.hidden = dayOpenings.length === 0 && Number(section.dataset.reservationCount) === 0;
-		}
-		
 		pendingList.replaceChildren(...pending.map(({ kind, item }) => {
 			const li = document.createElement('li');
 			li.dataset.clientId = item.clientId;
@@ -340,7 +315,6 @@ function initializeEditor(root) {
 		root.querySelector('#lot-counts').textContent = `受付枠 ${draftOpenings.length}件（仮追加 ${added.length}件・変更 ${updated.length}件・削除予定 ${deleted.length}件) ・確定予約 ${reservationCount}件`;
 		const emptyMonth = draftOpenings.length === 0 && reservationCount === 0;
 		root.querySelector('#lot-empty-month').hidden = !emptyMonth;
-		root.querySelector('#lot-empty-details').hidden = !emptyMonth;
 		syncUnloadGuard();
 		syncSaveUi();
 		highlightServerErrors();
@@ -431,12 +405,6 @@ function initializeEditor(root) {
 		target.focus({ preventScroll: true });
 		deleteTrigger = null;
 		
-	});
-	
-	root.addEventListener('click', event => {
-		const button = event.target.closest('.lot-delete-opening');
-		if (!button) return;
-		openDeleteDialog(button.dataset.clientId, button);
 	});
 	
 	deleteConfirmButton.addEventListener('click', () => {

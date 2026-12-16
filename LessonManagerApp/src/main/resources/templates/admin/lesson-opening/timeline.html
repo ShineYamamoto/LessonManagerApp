@@ -17,7 +17,6 @@
 			">
 		<header class="lot-heading">
 			<div>
-				<p class="lot-eyebrow">授業スケジュール管理</p>
 				<h1>受付可能時間</h1>
 				<p class="lot-description">受付可能時間と、確定している授業予約を月ごとに確認できます。</p>
 			</div>
@@ -126,13 +125,10 @@
 			</div>
 			
 			<p class="lot-notice" th:if="${timeline.hasClippedItems()}" role="status">
-				表示時間帯の外にあるデータを含みます。正確な日時は下の「日時を一覧で確認」で確認できます。
+				表示時間帯の範囲外に受付枠または予約があります。
 			</p>
 			<p id="lot-empty-month" class="lot-empty-notice" th:hidden="${timeline.openingCount() != 0 or timeline.reservationCount() != 0}">
 				この月の受付可能時間・確定予約はまだ登録されていません。
-			</p>
-			<p id="lot-scroll-help" class="lot-scroll-help">
-				横にスクロールすると、右側の時間帯を確認できます。予約は青い斜線と下段の帯で表示されます。
 			</p>
 			
 			<div class="lot-scroll" tabindex="0" role="region" aria-label="月間受付時間タイムライン" aria-describedby="lot-scroll-help">
@@ -200,27 +196,6 @@
 			</div>
 			<ul id="lot-pending-list" class="lot-pending-list"></ul>
 		</section>
-		
-		<!-- タッチ操作・キーボードでも、範囲外や短いバーの正確な日時を確認できる -->
-		<details class="lot-details">
-			<summary>日時を一覧で確認</summary>
-			<div class="lot-detail-days">
-				<section th:each="day : ${timeline.days()}" th:hidden="${#lists.isEmpty(day.openings()) and #lists.isEmpty(day.reservations())}" class="lot-detail-day"
-						th:attr="data-date=${day.date()},
-								 data-reservation-count=${#lists.size(day.reservations())}">
-					<h3 th:text="|${day.dateLabel()} (${day.weekday()}) |">日付</h3>
-					<ul class="lot-detail-openings">
-						<li th:each="bar : ${day.openings()}" th:text="${bar.description()}"></li>
-					</ul>
-					<ul class="lot-detail-reservations">
-						<li th:each="bar : ${day.reservations()}" th:text="${bar.description()}"></li>
-					</ul>
-				</section>
-				<p id="lot-empty-details" th:hidden="${timeline.openingCount() != 0 or timeline.reservationCount() != 0}">登録はありません。</p>
-			</div>
-		</details>
-		
-		<a class="lot-legacy-link" th:href="@{/admin/lesson-openings(date=${timeline.month() + '-01'})}">管理画面</a>
 		
 		<dialog id="lot-add-dialog" class="lot-add-dialog" aria-labelledby="lot-add-title" aria-describedby="lot-add-description lot-add-note">
 			<h2 id="lot-add-title">受付枠を追加</h2>
