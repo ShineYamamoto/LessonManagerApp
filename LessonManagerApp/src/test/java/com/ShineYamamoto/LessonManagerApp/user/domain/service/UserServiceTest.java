@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
+import java.time.LocalDateTime;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -243,7 +245,9 @@ public class UserServiceTest {
 		when(reservationLockMapper.lock())
 				.thenReturn(1);
 		
-		when(reservationMapper.countByUserId(userId))
+		when(reservationMapper.countUpcomingByUserId(
+				eq(userId),
+				any(LocalDateTime.class)))
 				.thenReturn(2);
 		
 		AccountDeleteResult result = userService.deleteUserById(userId, false);
@@ -264,9 +268,6 @@ public class UserServiceTest {
 		
 		when(reservationLockMapper.lock())
 				.thenReturn(1);
-		
-		when(reservationMapper.countByUserId(userId))
-				.thenReturn(2);
 		
 		when(reservationMapper.deleteByUserId(userId))
 				.thenReturn(2);
