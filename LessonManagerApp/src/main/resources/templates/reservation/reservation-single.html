@@ -33,7 +33,6 @@
 		
 		<header class="page-heading">
 			<div>
-				<p class="eyebrow" th:text="#{reservation.single.breadcrumb}">授業予約 / 1回ずつ選択</p>
 				<h1 id="page-title" th:text="#{reservation.single.title}">授業を予約する</h1>
 				<p class="lead-text" th:text="#{reservation.single.description}">カレンダーから日付を選び、開いている時間を選択してください。</p>
 			</div>
@@ -63,10 +62,6 @@
 		
 		<div class="booking-layout">
 			<section class="calendar-card" aria-labelledby="calendar-heading">
-				<div class="card-heading">
-					<h2 id="calendar-heading" th:text="#{reservation.single.calendarTitle}">日付を選ぶ</h2>
-					<span class="step-label">STEP 01</span>
-				</div>
 				<div class="month-toolbar">
 					<h3 id="month-label" aria-live="polite" aria-atomic="true"></h3>
 					<div class="month-controls">

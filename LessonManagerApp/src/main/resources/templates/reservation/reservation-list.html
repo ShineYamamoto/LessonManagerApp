@@ -13,9 +13,7 @@
 		
 		<header class="page-heading">
 			<div>
-				<p class="eyebrow">授業予約 / 予約の確認</p>
 				<h1 id="page-title">予約の確認</h1>
-				<p class="lead-text">これからの授業を、日付が近い順に表示しています。</p>
 			</div>
 			
 			<a class="management-link" th:href="@{/user/reservation/single}">新しく予約する</a>
@@ -116,8 +114,8 @@
 			</li>
 		</ol>
 		
-		<p class="small-note">
-			最大50件を表示します。過去の授業は今後作成する授業履歴で確認できます
+		<p class="small-note" th:if="${hasMoreReservations}">
+			実施順に50件のみを表示しています。
 		</p>
 		
 	</main>

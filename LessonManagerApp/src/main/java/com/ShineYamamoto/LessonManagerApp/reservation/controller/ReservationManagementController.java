@@ -85,16 +85,24 @@ public class ReservationManagementController {
 		
 		LocalDateTime now = LocalDateTime.now(JAPAN_ZONE);
 		
+		// 有効な予約件数が50件より多ければブラウザで50件しか表示していないことがわかる表示をする
+		// その判定のために最大51件で検索する
 		List<Reservation> reservations = reservationDataService.getUpcomingReservations(
 				loginUser.getUserId(),
 				now,
-				MAX_DISPLAY_COUNT);
+				MAX_DISPLAY_COUNT + 1);
 		
+		// 表示上限を超えているか判定する
+		boolean hasMoreReservations = reservations.size() > MAX_DISPLAY_COUNT;
+		
+		// 表示上限までの予約を画面表示用に変換する
 		List<ReservationView> views = reservations.stream()
+				.limit(MAX_DISPLAY_COUNT)
 				.map(reservation -> toView(reservation, now))
 				.toList();
 		
 		model.addAttribute("reservations", views);
+		model.addAttribute("hasMoreReservations", hasMoreReservations);
 		
 		return "reservation/reservation-list";
 	}
