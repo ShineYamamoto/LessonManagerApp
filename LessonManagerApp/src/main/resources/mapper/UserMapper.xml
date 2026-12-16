@@ -82,7 +82,6 @@
 	<select id="findMany" resultMap="userMap">
 		SELECT
 			users.user_id
-		  , users.e164_phone_number
 		  , users.user_name
 		  , users.goal_level_id
 		  , users.display_time_zone
