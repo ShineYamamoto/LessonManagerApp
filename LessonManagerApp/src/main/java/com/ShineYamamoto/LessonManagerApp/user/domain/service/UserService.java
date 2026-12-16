@@ -1,5 +1,7 @@
 package com.ShineYamamoto.LessonManagerApp.user.domain.service;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -31,6 +33,8 @@ public class UserService {
 	private final PasswordEncoder encoder;
 	private final ReservationMapper reservationMapper;
 	private final ReservationLockMapper reservationLockMapper;
+	
+	private static final ZoneId BOOKING_ZONE = ZoneId.of("Asia/Tokyo");
 	
 	public void signup(
 			User user,
@@ -228,11 +232,8 @@ public class UserService {
 			throw new IllegalStateException("予約ロック用のデータが存在しません。");
 		}
 		
-		// 現在の予約件数を取得
-		int reservationCount = reservationMapper.countByUserId(userId);
-		
-		// 予約情報があり、一括削除の確認がされていない場合
-		if (reservationCount > 0 && !deleteReservations) {
+		// 今後の予約情報があり、一括削除の確認がされていない場合
+		if (!deleteReservations && hasUpcomingReservations(userId)) {
 			return AccountDeleteResult.CONFIRM_REQUIRED;
 		}
 		
@@ -258,6 +259,16 @@ public class UserService {
 				deletedReservations);
 		
 		return AccountDeleteResult.SUCCESS;
+	}
+	
+	/**
+	 * 本人の、これから始まる確定予約が存在するか確認する
+	 */
+	@Transactional(readOnly = true)
+	public boolean hasUpcomingReservations(Long userId) {
+		LocalDateTime now = LocalDateTime.now(BOOKING_ZONE);
+		
+		return reservationMapper.countUpcomingByUserId(userId, now) > 0;
 	}
 	
 	/**　電話番号更新結果を定義 */

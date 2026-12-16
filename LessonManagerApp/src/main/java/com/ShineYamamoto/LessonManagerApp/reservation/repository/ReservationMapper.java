@@ -39,9 +39,10 @@ public interface ReservationMapper {
 			@Param("endsAt") LocalDateTime endsAt,
 			@Param("expectedVersion") Long expectedVersion);
 	
-	/** 本人の予約件数を取得する */
-	int countByUserId(
-			@Param("userId") Long userId);
+	/** 本人の、今後の確定予約の件数を取得する */
+	int countUpcomingByUserId(
+			@Param("userId") Long userId,
+			@Param("now") LocalDateTime now);
 	
 	/** 本人の予約情報をすべて削除する */
 	int deleteByUserId(

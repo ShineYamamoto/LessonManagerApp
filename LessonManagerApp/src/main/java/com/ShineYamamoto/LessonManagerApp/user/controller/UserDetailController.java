@@ -48,7 +48,7 @@ public class UserDetailController {
 		UserDetailDto dto = modelMapper.map(user, UserDetailDto.class);
 		
 		// 予約情報の有無を確認
-		boolean hasReservations = user.getReservationList() != null && !user.getReservationList().isEmpty();
+		boolean hasReservations = userService.hasUpcomingReservations(loginUser.getUserId());
 		
 		// Modelに登録
 		model.addAttribute("userDetailDto", dto);

@@ -112,11 +112,13 @@
 		  AND version = #{expectedVersion}
 	</update>
 	
-	<!-- 本人の予約件数を取得 -->
-	<select id="countByUserId" resultType="int">
+	<!-- 本人の、これから始まる確定予約の件数を取得する -->
+	<select id="countUpcomingByUserId" resultType="int">
 		SELECT COUNT(*)
 		FROM reservations
 		WHERE user_id = #{userId}
+		  AND status = 'CONFIRMED'
+		  AND starts_at &gt; #{now}
 	</select>
 	
 	<!-- 本人の予約情報をすべて削除する -->
