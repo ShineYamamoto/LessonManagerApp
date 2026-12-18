@@ -78,7 +78,6 @@ function initializeEditor(root) {
 	const saveForm = root.querySelector('#lot-save-form');
 	const saveFields = root.querySelector('#lot-save-fields');
 	const saveButton = root.querySelector('#lot-save-button');
-	const saveNote = root.querySelector('#lot-readonly-note');
 	const saveDialog = root.querySelector('#lot-save-dialog');
 	const cancelSaveButton = root.querySelector('#lot-cancel-save');
 	const confirmSaveButton = root.querySelector('#lot-confirm-save');
@@ -139,12 +138,7 @@ function initializeEditor(root) {
 	
 	function syncSaveUi() {
 		saveButton.disabled = saving || saveBlocked || !state.hasChanges();
-		
 		saveButton.textContent = saving ? '保存中...' : '変更を登録する';
-		saveNote.textContent = saving ? '保存結果を待っています'
-									  : saveBlocked
-									  		? '最新の状態で開きなおし、変更内容を確認してください。'
-											: '追加・変更・削除をまとめて保存します。';
 	}
 	
 	/** 画面を離れる直前に、ブラウザへ確認表示を要求する */
@@ -310,11 +304,15 @@ function initializeEditor(root) {
 		}));
 		pendingSection.hidden = pending.length === 0;
 		resetButton.disabled = !state.hasChanges();
-		root.querySelector('#lot-draft-status').textContent = pending.length > 0 ? `未保存 ${pending.length}件（追加 ${added.length}・変更 ${updated.length}・削除 ${deleted.length}）` : '変更なし';
+		
 		const reservationCount = Number(root.dataset.reservationCount);
+		
 		root.querySelector('#lot-counts').textContent = `受付枠 ${draftOpenings.length}件（仮追加 ${added.length}件・変更 ${updated.length}件・削除予定 ${deleted.length}件) ・確定予約 ${reservationCount}件`;
+	
 		const emptyMonth = draftOpenings.length === 0 && reservationCount === 0;
+		
 		root.querySelector('#lot-empty-month').hidden = !emptyMonth;
+		
 		syncUnloadGuard();
 		syncSaveUi();
 		highlightServerErrors();
@@ -561,5 +559,4 @@ function initializeEditor(root) {
 	});
 	
 	render();
-	root.querySelectorAll('[data-editor-controls]').forEach(element => { element.hidden = false; });
 }

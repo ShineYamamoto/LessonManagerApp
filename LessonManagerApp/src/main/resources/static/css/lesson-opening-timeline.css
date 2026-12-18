@@ -16,13 +16,10 @@
 }
 .lot-page * { box-sizing: border-box; }
 .lot-page p { margin: 0; }
-.lot-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 24px; }
+.lot-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 24px; }
 .lot-eyebrow { color: var(--lot-muted); font-size: 12px; letter-spacing: .1em; margin-bottom: 7px !important; }
-.lot-heading h1 { font-size: 27px; font-weight: 700; margin: 0 0 9px; letter-spacing: .02em; }
-.lot-description { color: var(--lot-muted); font-size: 13px; line-height: 1.8; }
+.lot-heading h1 { font-size: 27px; font-weight: 700; margin: 0; letter-spacing: .02em; }
 .lot-save-area { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 9px; flex-shrink: 0; }
-.lot-save-area small { flex-basis: 100%; text-align: right; font-size: 11px; color: var(--lot-muted); }
-.lot-readonly { background: #edf1f6; color: #58667a; border-radius: 20px; padding: 5px 9px; font-size: 11px; }
 .lot-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 13px; border: 1px solid #d7dee8; border-radius: 8px; background: var(--lot-surface); color: var(--lot-ink); font: inherit; font-size: 13px; line-height: 1.5; text-decoration: none; white-space: nowrap; }
 .lot-button:hover:not(:disabled) { background: #f1f5f9; color: var(--lot-ink); }
 .lot-button-primary { background: #334e71; color: #fff; border-color: #334e71; }
@@ -78,9 +75,8 @@
 #lot-pending-list li.lot-save-error { padding: 8px; border-left: 4px solid #b42318; background: #fff4f2; }
 .lot-panel-footer span { color: var(--lot-muted); font-size: 11px; }
 @media (max-width: 980px) {
-    .lot-heading { flex-direction: column; gap: 14px; }
+    .lot-heading { flex-direction: column; align-items: flex-start; gap: 14px; }
     .lot-save-area { justify-content: flex-start; flex-shrink: 1; }
-    .lot-save-area small { flex-basis: auto; text-align: left; }
 }
 @media (max-width: 575.98px) {
     /* 共通レイアウトの固定サイドバーが小さい画面を覆わないよう、この画面だけ調整。 */
@@ -103,7 +99,6 @@
 /* ② 仮追加と編集データ管理 */
 .lot-page [hidden] { display: none !important; }
 .lot-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px 16px; }
-.lot-edit-help { margin: 0 0 16px !important; color: #596b80; font-size: 13px; line-height: 1.8; }
 .lot-editor-message { margin: 0 0 14px !important; padding: 10px 13px; border-radius: 7px; background: #eef5fc; color: #2e567d; font-size: 13px; line-height: 1.7; }
 .lot-editor-error { background: #fff0ee; color: #9a352b; padding: 10px 12px; border-radius: 6px; font-size: 13px; line-height: 1.7; }
 .lot-track { isolation: isolate; }
