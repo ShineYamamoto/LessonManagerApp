@@ -18,15 +18,19 @@
 		<header class="lot-heading">
 			<div>
 				<h1>受付可能時間</h1>
-				<p class="lot-description">受付可能時間と、確定している授業予約を月ごとに確認できます。</p>
 			</div>
 			<div class="lot-save-area">
-				<span id="lot-draft-status" class="lot-readonly" role="status" aria-live="polite">変更なし</span>
 				<a class="lot-button" th:href="@{/admin/lesson-openings/timeline(month=${timeline.month()})}">
 					最新の状態で開きなおす
 				</a>
-				<button id="lot-save-button" type="submit" form="lot-save-form" class="lot-button lot-button-primary" aria-describedby="lot-readonly-note" disabled>変更を登録する</button>
-				<small id="lot-readonly-note">変更内容をまとめて保存します。</small>
+				<button id="lot-save-button"
+						type="submit"
+						form="lot-save-form"
+						class="lot-button lot-button-primary"
+						aria-describedby="lot-readonly-note"
+						disabled>
+						変更を登録する
+				</button>
 			</div>
 		</header>
 		
@@ -36,8 +40,6 @@
 			<!-- JavaScriptで生成する追加・変更・削除の送信項目 -->
 			<div id="lot-save-fields" hidden></div>
 		</form>
-		
-		<p th:if="${message != null}" th:text="${message}" class="lot-notice" role="status"></p>
 		
 		<!-- 画面外の枠も含め、元のID・version・日時をJavaScriptへ渡す。 -->
 		<div id="lot-opening-seeds" hidden aria-hidden="true">
@@ -96,8 +98,6 @@
 			</ul>
 		</section>
 		<p id="lot-editor-message" class="lot-editor-message" role="status" aria-live="polite" hidden></p>
-		<p class="lot-edit-help" data-editor-controls hidden>１時間連続して空いているセルをクリックすると、受付枠を仮追加できます。追加した枠には「仮」と表示します。</p>
-		<noscript><p class="lot-notice">仮追加にはJavaScriptを有効にしてください。現在は表示のみ利用できます。</p></noscript>
 		
 		<section class="lot-panel" aria-labelledby="lot-month-title">
 			<div class="lot-toolbar">
@@ -124,9 +124,6 @@
 				<p class="lot-timezone" th:text="|日本時間（UTC+09:00）・${timeline.startLabel()}～${timeline.endLabel()}・30分単位|">タイムゾーン・受付時間・枠間隔</p>
 			</div>
 			
-			<p class="lot-notice" th:if="${timeline.hasClippedItems()}" role="status">
-				表示時間帯の範囲外に受付枠または予約があります。
-			</p>
 			<p id="lot-empty-month" class="lot-empty-notice" th:hidden="${timeline.openingCount() != 0 or timeline.reservationCount() != 0}">
 				この月の受付可能時間・確定予約はまだ登録されていません。
 			</p>
@@ -224,6 +221,32 @@
 			<div class="lot-dialog-actions">
 				<button id="lot-cancel-save" type="button" class="lot-button" autofocus>キャンセル</button>
 				<button id="lot-confirm-save" type="submit" form="lot-save-form" class="lot-button lot-button-primary">確定する</button>
+			</div>
+		</dialog>
+		
+		<dialog id="lot-notice-dialog"
+				class="lot-add-dialog lot-notice-dialog"
+				aria-labelledby="lot-notice-title"
+				aria-describedby="lot-notice-content"
+				open>
+			
+			<h2 id="lot-notice-title">お知らせ</h2>
+			
+			<div id="lot-notice-content">
+				<p class="lot-notice-message" th:if="${message != null}" th:text="${message}"></p>
+				<noscript>
+					<p class="lot-notice-message">
+						仮追加にはJavaScriptを有効にしてください。
+						現在は表示のみ利用できます。
+					</p>
+				</noscript>
+				
+				<p class="lot-notice-message" th:if="${timeline.hasClippedItems()}">
+					表示時間帯の範囲外に受付枠または予約があります。
+				</p>
+				<form method="dialog" class="lot-dialog-actions">
+					<button type="submit" class="lot-button lot-button-primary">OK</button>
+				</form>
 			</div>
 		</dialog>
 	</main>

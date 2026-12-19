@@ -40,9 +40,7 @@
 .lot-swatch-empty { background: #fff; border: 1px solid #d7dee8; }
 .lot-timezone { font-size: 11px; color: var(--lot-muted); }
 .lot-scroll-help { padding: 9px 22px; border-top: 1px solid var(--lot-line); font-size: 11px; color: var(--lot-muted); background: var(--lot-soft); }
-.lot-notice, .lot-empty-notice { margin: 0 22px 14px !important; padding: 10px 12px; border-radius: 7px; font-size: 12px; line-height: 1.7; }
-.lot-notice { background: #fff5dc; color: #74551a; }
-.lot-empty-notice { background: #f1f5f9; color: var(--lot-muted); }
+.lot-notice, .lot-empty-notice { margin: 0 22px 14px !important; padding: 10px 12px; border-radius: 7px; font-size: 12px; line-height: 1.7; background: #f1f5f9; color: var(--lot-muted); }
 .lot-scroll { overflow: auto; max-height: min(66vh, 720px); min-height: 180px; scrollbar-gutter: stable; border-top: 1px solid var(--lot-line); }
 .lot-timeline { width: 100%; min-width: calc(var(--lot-date-width) + var(--lot-slot-count) * 48px); }
 .lot-axis, .lot-day { display: grid; grid-template-columns: var(--lot-date-width) minmax(0, 1fr); }
@@ -126,6 +124,9 @@
 .lot-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
 .lot-dialog-actions .lot-button { min-height: 42px; }
 .lot-button-primary:hover:not(:disabled) { background: #29415e; color: #fff; }
+.lot-notice-dialog:not(:has(.lot-notice-message)) { display: none; }
+.lot-notice-dialog[open]:not(:modal) { position: fixed; inset: 0; height: fit-content; margin: auto; z-index: 1000; }
+.lot-notice-dialog .lot-notice-message { margin: 0 0 10px; font-size: 14px; line-height: 1.8; }
 @media (max-width: 575.98px) {
     .lot-meta { padding: 0 12px 14px; }
     .lot-add-dialog { padding: 20px 16px; }

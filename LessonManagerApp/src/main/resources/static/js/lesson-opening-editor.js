@@ -7,6 +7,7 @@ const root = document.getElementById('lot-editor');
 if (root) {
 	try {
 		initializeEditor(root);
+		showNoticeDialog(root);
 	} catch (error) {
 		console.error(error);
 		const message = root.querySelector('#lot-editor-message');
@@ -559,4 +560,25 @@ function initializeEditor(root) {
 	});
 	
 	render();
+}
+
+function showNoticeDialog (root) {
+    const dialog = root.querySelector('#lot-notice-dialog');
+
+    if (!dialog) return;
+
+    if (typeof dialog.showModal !== 'function') return;
+
+    const hasNotice =
+        dialog.querySelector('.lot-notice-message') !== null;
+
+    // HTMLのopen属性によって開いている状態を解除
+    if (dialog.open) {
+        dialog.close();
+    }
+
+    // 通知がある場合のみモーダル表示
+    if (hasNotice) {
+        dialog.showModal();
+    }
 }
