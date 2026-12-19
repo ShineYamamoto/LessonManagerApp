@@ -62,7 +62,7 @@
 .lot-range-label { color: #8c641b; font-size: 11px; }
 .lot-track { position: relative; min-height: 82px; margin-right: 12px; background-color: #fff; background-image: linear-gradient(to right, #e9edf3 1px, transparent 1px); background-size: calc(100% / var(--lot-slot-count)) 100%; border-right: 1px solid #e9edf3; }
 .lot-no-opening { position: absolute; top: 28px; left: 14px; color: #8a95a5; font-size: 11px; }
-.lot-opening { position: absolute; top: 12px; height: 37px; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 4px; padding: 3px 4px; border: 2px solid #fff; border-radius: 7px; background: #ed838a; color: var(--lot-opening-text); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; cursor: default; }
+.lot-opening { position: absolute; top: 1px; height: 45px; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 4px; padding: 3px 4px; border: 2px solid #fff; border-radius: 7px; background: #ed838a; color: var(--lot-opening-text); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; cursor: default; }
 .lot-bar-compact { flex-direction: column; gap: 0; font-size: 11px; }
 .lot-bar-compact .lot-time-separator { display: none; }
 .lot-reservation-shade { position: absolute; top: 0; bottom: 0; z-index: 0; background: repeating-linear-gradient(135deg, rgb(52 120 171 / 10%) 0 4px, rgb(52 120 171 / 3%) 4px 8px); pointer-events: none; }
@@ -109,7 +109,6 @@
 .lot-openings-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .lot-openings-layer .lot-opening { pointer-events: auto; }
 .lot-opening-new { background: #ffedee; border: 2px dashed #c95b69; color: #772b37; }
-.lot-draft-badge { position: absolute; right: 3px; top: -10px; border-radius: 3px; padding: 1px 4px; font-size: 11px; line-height: 1.2; color: #fff; background: #a83b4b; }
 .lot-pending { margin-top: 18px; padding: 16px 18px; background: #fff9f8; border: 1px solid #edd6d2; border-radius: 9px; }
 .lot-pending-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .lot-pending-heading h2 { margin: 0 0 5px; font-size: 15px; }
@@ -136,7 +135,6 @@
 /* ③ 左右端のみの伸縮。中央にはドラッグ操作を設定しない。 */
 .lot-opening[data-resizable="true"] { padding-left: 17px; padding-right: 17px; }
 .lot-opening-updated { background: #fff0d5; border: 2px dashed #ad721b; color: #684713; }
-.lot-opening-updated .lot-draft-badge { background: #8f5c13; }
 .lot-resize-handle { position: absolute; top: 0; bottom: 0; width: 16px; border: 0; padding: 0; border-radius: 3px; font-size: 18px; line-height: 1; color: inherit; background: rgb(255 255 255 / 30%); cursor: ew-resize; touch-action: none; user-select: none; }
 .lot-resize-start { left: 0; }
 .lot-resize-end { right: 0; }

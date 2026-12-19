@@ -208,13 +208,6 @@ function initializeEditor(root) {
 			span.setAttribute('aria-hidden', 'true');
 			element.append(span);
 		}
-		if (opening.openingId === null) {
-			const badge = document.createElement('small');
-			badge.className = 'lot-draft-badge';
-			badge.textContent = '仮';
-			badge.setAttribute('aria-hidden', 'true');
-			element.append(badge);
-		}
 		if (state.canResize(opening.clientId)) {
 			element.dataset.resizable = 'true';
 			for (const edge of ['start', 'end']) {
